@@ -36,13 +36,17 @@ body{background:radial-gradient(50% 40% at 85% 0%,#FBEAF8,transparent 70%),radia
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text())
     .then(v => { frame.src = 'app.html?v=' + v.trim(); }).catch(() => { frame.src = 'app.html'; });
   const NAMES = { verSwitch: 'גרסה', userSwitch: 'משתמש', sformSwitch: 'קומפוננטת החיפוש', waitSwitch: 'סול בזמן הטעינה',solIdSwitch: 'הצגת סול',bgSwitch: 'רקע עליון', abarSwitch: 'שורת AI של סול', storySwitch: 'הנרטיב', sswitch: 'צורת החיפוש', partView: 'תצוגת המוצרים', partSwitch: 'כמה מוצרים' };
-  const PANEL_W = 228 + 24 + 32;   // the panel, its margin from the edge, and a gap to the phone
-  let wide = false;
+  /* (designer, 2026-12-20) the switches always sit outside the phone, on the right, whenever the window is wider than a phone;
+     in a narrow window the panel narrows and the phone shrinks to make room (before, under 760 they went back inside the phone) */
+  let wide = false, PANEL_W = 228 + 24 + 32;   // the panel, its margin from the edge, and a gap to the phone
   /* a real 390×844 screen inside, scaled so all of it — frame included — fits the window with a margin; on a wide window the
      switches take the right side and the phone stays centred unless it would run into them */
   const fit = () => {
-    wide = innerWidth > 760;
+    wide = innerWidth > 600;
     ctl.hidden = !wide;
+    const pw = innerWidth < 900 ? 176 : 228, edge = innerWidth < 900 ? 16 : 24;
+    ctl.style.width = pw + 'px'; ctl.style.right = edge + 'px';
+    PANEL_W = pw + edge + (innerWidth < 900 ? 20 : 32);
     if (frame.contentWindow) frame.contentWindow.postMessage({ flyall: 'host', panel: wide }, '*');
     if (innerWidth <= 600) return;
     const s = Math.min((innerHeight - 40) / 868, (innerWidth - 40 - (wide ? PANEL_W : 0)) / 414, 1);
