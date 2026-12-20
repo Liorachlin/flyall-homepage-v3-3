@@ -2262,6 +2262,16 @@ body[data-rev="3.3"][data-user="guest"] #gather,body[data-rev="3.3"][data-user="
 .plc{display:flex;gap:12px;margin:0 -16px;padding:2px 16px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .plc::-webkit-scrollbar{display:none}
 .plc__c{flex:0 0 82%;grid-template-columns:84px minmax(0,1fr);scroll-snap-align:start}
+/* v3.3 (designer, 2026-12-20, "a bit bigger, like נמשיך מאיפה שעצרת"): the cards stand upright, a large photo on top and the text under it,
+   in the same white card as the continue-where-you-left-off row, and a little wider than it (64% against 58%) */
+[data-rev="3.3"] .plc{align-items:stretch}
+[data-rev="3.3"] .plc__c{flex:0 0 64%;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:6px 6px 14px;border-radius:22px}
+[data-rev="3.3"] .plc__c .pr__ph{width:100%;height:auto;aspect-ratio:1.35/1;margin-bottom:10px;border-radius:17px}
+[data-rev="3.3"] .plc__c .pr__bd{padding:0 8px;gap:5px}
+[data-rev="3.3"] .plc__c .pr__bd b{font-size:15.5px}
+[data-rev="3.3"] .plc__c .cov{margin-top:auto;padding-top:4px}
+[data-rev="3.3"] .plc__c .pr__bd{flex:1 1 auto}
+[data-rev="3.3"] .plc__join{flex:0 0 64%;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:14px;padding:22px 20px;border-radius:22px}
 /* v3.3 (designer, 2026-12-20): signed out, the perks rail ends with a card that invites to join, in the brand gradient */
 .plc__join{flex:0 0 82%;scroll-snap-align:start;display:flex;align-items:center;gap:12px;padding:16px 18px;border:0;border-radius:20px;background:var(--v2-grad);box-shadow:var(--v2-grad-shine),0 8px 22px rgba(130,74,234,.18);color:#fff;text-align:start;cursor:pointer;font:inherit;animation:ssqIn .4s var(--ease) both}
 .plc__join span:first-child{flex:1 1 auto;min-width:0}
