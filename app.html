@@ -2058,6 +2058,8 @@ body[data-rev="3.3"][data-user="guest"] .faq{position:static;margin-top:0;paddin
    its look; the three shortcuts under it step back: lower, no shadow, smaller icon and words */
 [data-rev="3.3"] .hero{height:100svh}   /* (designer, 2026-12-17) the photo fills the first screen; its line stays at the top */
 [data-rev="3.3"] .sbox{margin-top:-134px}
+/* (designer, 2026-12-20) signed in, before scrolling: the points in the header take the brand gradient; once the header turns solid they go back to ink */
+[data-rev="3.3"]:not(.hdr-solid) #meBtn .hdr__pts{background:var(--v2-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 6px rgba(8,10,24,.45))}
 .vswitch--camp{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
 button.hero__go{cursor:pointer}
 /* ===== v3.3 signed in (designer, 2026-12-20): a page made for אורן and 18,500 points ===== */
@@ -2557,7 +2559,7 @@ body[data-rev="3.3"][data-user="guest"] #gather,body[data-rev="3.3"][data-user="
 <header class="hdr">
   <button type="button" class="hdr__join" id="joinBtn" data-join>הצטרפות</button>   <!-- v3.3, signed out only (designer, 2026-12-17) -->
   <button type="button" class="hdr__login for-guest" id="loginBtn">התחברות</button>
-  <button type="button" class="hdr__me for-member" id="meBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" aria-label="החשבון של אורן, 18,500 נקודות"><span class="hdr__ag">AG</span><span>18,500 נק׳</span></button>
+  <button type="button" class="hdr__me for-member" id="meBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" aria-label="החשבון של אורן, 18,500 נקודות"><span class="hdr__ag">AG</span><span class="hdr__pts">18,500 נק׳</span></button>
   <img class="hdr__logo" src="a/logo.svg" alt="FlyAll">
 </header>
 
