@@ -5137,7 +5137,10 @@ document.querySelector('.foot').addEventListener('click', e => { if (e.target.cl
   const heroDots = () => { const d = document.querySelector('.hero__dots'); if (document.body.dataset.rev !== '3.3') { d.style.top = ''; return; }
     const b = [...document.querySelectorAll('.hero__s.is-on .hero__tx')].find(t => t.offsetHeight); /* v3.3: a slide holds a guest and a member text, one shown */ if (!b) return; d.style.top = (b.offsetTop + b.offsetHeight + 24) + 'px'; };
   addEventListener('resize', heroDots);
-  const heroRun = () => { clearInterval(hT); if (!matchMedia('(prefers-reduced-motion: reduce)').matches && hSeen && document.body.dataset.ver === '3.2') hT = setInterval(() => heroGo(hi + 1), 5500); };
+  /* (designer, 2026-12-20) signed out, the card's slide (the first) stays twice as long, 11s, before the campaigns start turning every 5.5s */
+  const heroRun = () => { clearTimeout(hT); if (matchMedia('(prefers-reduced-motion: reduce)').matches || !hSeen || document.body.dataset.ver !== '3.2') return;
+    const ms = heroLive()[hi]?.dataset.k === 'join' ? 11000 : 5500;
+    hT = setTimeout(() => { heroGo(hi + 1); heroRun(); }, ms); };
   window.__heroReset = () => { heroGo(0); heroRun(); };   // a change of version or of visitor starts again from the first slide
   hd.forEach((d, k) => d.addEventListener('click', () => { heroGo(heroLive().indexOf(hs[k])); heroRun(); }));
   /* the campaign state (designer, 2026-12-20): routine or the two sales; remembered */
