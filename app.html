@@ -2073,7 +2073,9 @@ body[data-rev="3.3"][data-user="guest"] .faq{position:static;margin-top:0;paddin
 [data-rev="3.3"] .pp__range{margin-top:14px}
 /* (designer, 2026-12-20) everything after the first section is one plain white; the first section (the photo, the search box and the three
    shortcuts) keeps its light grey, which fades to white over 40px under the shortcuts (--s1End is measured by the script) */
-[data-rev="3.3"] .search{background:linear-gradient(180deg,var(--v2-page) 0,var(--v2-page) var(--s1End,100%),#fff calc(var(--s1End,100%) + 40px))}
+[data-rev="3.3"] .search{background:linear-gradient(180deg,var(--v2-page) 0,var(--v2-page) var(--s1End,100%),#fff calc(var(--s1End,100%) + 34px))}
+/* (designer, 2026-12-21) signed in too: no grey hairline between the sections */
+body[data-rev="3.3"] .search,body[data-rev="3.3"] .mine,body[data-rev="3.3"] .perks,body[data-rev="3.3"] .dream,body[data-rev="3.3"] .ppsec{box-shadow:none}
 [data-rev="3.3"] #mine,[data-rev="3.3"] #parts,[data-rev="3.3"] #perks,[data-rev="3.3"] .solrec,[data-rev="3.3"] #dream33,[data-rev="3.3"] #dream,
 [data-rev="3.3"] #faq,[data-rev="3.3"] #passport,[data-rev="3.3"] .coins,[data-rev="3.3"] .foot{background:#fff}
 /* (designer, 2026-12-20) signed in, before scrolling: the points in the header take the brand gradient; once the header turns solid they go back to ink */
@@ -5129,9 +5131,9 @@ document.querySelector('.foot').addEventListener('click', e => { if (e.target.cl
   new IntersectionObserver(es => bgSw.classList.toggle('is-off', !es[0].isIntersecting), { threshold: .2 }).observe(document.getElementById('search'));
   applyBg();
   /* the header turns to glass once the page scrolls (designer, 2026-11-12) */
-  /* (designer, 2026-12-20) where the first section's grey ends: 28px under the three shortcuts */
+  /* (designer, 2026-12-20/21) where the first section's grey starts fading: behind the middle of the three shortcuts */
   const s1Fit = () => { const se = document.getElementById('search'), q = se.querySelector('.qtiles'); if (!q || !q.offsetHeight) return;
-    se.style.setProperty('--s1End', (q.getBoundingClientRect().bottom - se.getBoundingClientRect().top + 28) + 'px'); };
+    se.style.setProperty('--s1End', (q.getBoundingClientRect().top - se.getBoundingClientRect().top) + 'px'); };   // (2026-12-21) from the shortcuts' top: white behind them
   if (window.ResizeObserver) new ResizeObserver(s1Fit).observe(document.getElementById('search')); addEventListener('load', s1Fit);
   const hdrSolid = () => document.body.classList.toggle('hdr-solid', scrollY > 8);
   addEventListener('scroll', hdrSolid, { passive: true }); hdrSolid();
