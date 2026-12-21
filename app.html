@@ -2076,6 +2076,7 @@ html.gx-open,html.gx-open body{overflow:hidden}
 .gx{position:fixed;inset:0;z-index:91;display:flex;flex-direction:column;font-family:var(--ds-font);color:var(--v2-ink);
   background:radial-gradient(120% 62% at 50% 40%,#fff 0,#F1F2FB 52%,#E7E8F7 100%);opacity:0;transform:scale(1.03);transition:opacity .28s var(--ease),transform .28s var(--ease)}
 .gx.is-open{opacity:1;transform:none}
+.gx[hidden]{display:none}   /* closed, it must not sit over the page and take its taps */
 .gx__top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0;position:relative;z-index:3}
 .gx__x{flex:none;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:#fff;cursor:pointer;box-shadow:inset 0 0 0 1px var(--v2-edge),0 4px 14px rgba(14,22,38,.08)}
 .gx__x svg{width:18px;height:18px;fill:none;stroke:var(--v2-ink);stroke-width:2;stroke-linecap:round}
